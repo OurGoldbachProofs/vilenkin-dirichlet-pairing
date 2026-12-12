@@ -1,23 +1,23 @@
-# `vilenkin-dirichlet-pairing`
+# 任意底数的 Vilenkin–Dirichlet 跨基相干与逐位配对 / Vilenkin–Dirichlet Cross-Basis Coherence and Digit Pairing
 
-**Arbitrary-Base $b^k$ Vilenkin–Dirichlet Cross-Basis & Digit-by-Digit Pairing Lemma (Lean 4.36.0 Formalization & Community Task Split)**
+本仓库为模 $b^k$ 的本原 Dirichlet 特征与 Vilenkin–Chrestenson 数字基提供 **Lean 4.36.0 部分形式化和社区证明框架**。源码给出跨基支撑不确定性的证明，以及带显式社区输入的装配定理。逐位配对给出的指数收缩及稀疏数字集合、固定数字和层的幂节省，属于该框架的目标结论。当前版本把所需的十项社区证明表示为 `Prop` 接口。 [装配定理](lean/VilenkinDirichletPairing/Assembly.lean) · [社区输入](lean/VilenkinDirichletPairing/Interfaces.lean)
 
-**任意底数 $b^k$ Vilenkin–Dirichlet 跨基相干与逐位配对引理（Lean 4.36.0 完整形式化框架、使用例与社区拆题）**
+This repository provides a **partial Lean 4.36.0 formalization and community proof scaffold** for primitive Dirichlet characters modulo $b^k$ and the Vilenkin–Chrestenson digit basis. It contains a proof of cross-basis support uncertainty and assembly theorems with explicit community inputs. Exponential digit-pairing contraction and power savings for sparse alphabets and fixed digit sums are target conclusions of the scaffold. The ten required community proofs are represented by `Prop` interfaces in this version. [Assembly theorems](lean/VilenkinDirichletPairing/Assembly.lean) · [Community inputs](lean/VilenkinDirichletPairing/Interfaces.lean)
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![Mathlib fc4f59e5](https://img.shields.io/badge/Mathlib-fc4f59e5-informational)](lakefile.toml)
-[![Tasks 10/10 Accepted](https://img.shields.io/badge/Goldbach%20Tasks-10%2F10%20Live-brightgreen)](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp-digit-pairing-master)
+[![10 Goldbach tasks](https://img.shields.io/badge/Goldbach%20Tasks-10%20statements-blue)](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp-digit-pairing-master)
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 ---
 
 ## 1. 引理一句话说明 / What This Lemma Does
 
-在模 $H = b^k$（任意底数 $b \ge 2$，含十进制 $b = 10$ 等合数底）的本原 Dirichlet 特征 $\chi$ 与基-$b$ 数字（Vilenkin–Chrestenson）基之间，本仓库形式化了一套**无需单行 $\ell^1$ 谱预算**的精确代数–分析工具链：
+社区任务针对模 $H = b^k$（$b \ge 2$，含十进制 $b = 10$ 等合数底）的本原 Dirichlet 特征 $\chi$ 与基-$b$ 数字（Vilenkin–Chrestenson）基。目标是构建一套无需单行 $\ell^1$ 谱预算的工具，得到以下结论。
 
 1. **精确跨基分块与满导子非消失（任意 $b \ge 3$）**：在固定最低位点基下，Vilenkin–Dirichlet 交叉矩阵按末层导子严格分块；满足 $a \cdot r_{h-1} \not\equiv c \pmod b$ 的块恒严格为零，而在满导子允许块内（对所有 $b \ge 3$）由 Galois 轨道共轭性恒严格非零。
 2. **任意底数两步转移算子与顶行 $L(1,\chi)$ 恒等式**：单步核上限满足 $D_b(1/2) \le \frac{2}{\pi}(2 + \log b)$，两步转移算子给出跨基相干指数 $\gamma_b = \frac{1}{2} - \frac{1}{4}\log_b C_b \to \frac{1}{2}$；同时奇特征顶位行的加权线性组合精确恢复有限余切和 $/ L(1,\chi)$。
-3. **逐位镜像配对主定理（Eq. 8 — 核心突破）**：
+3. **逐位镜像配对主定理（Eq. 8）**：
    - 仅用单行相干界 $\times$ 数字谱 $\ell^1$ 范数时，缺一数字被卡在 $b \ge 9$，固定数字和被卡在 $b \ge 28$，且任何尺寸 $< \sqrt{H}$ 的数字集合都被 $\sqrt{H}$ 密度墙锁死。
    - 通过**中点 $b$-进线性化** + **$b$-进逆元一步 Hensel 展开**，相位 $e(-c(a+h_0)^{-1}y/b^n)$ 精确分解为低位数字 $a_{i+1}$ 与镜像高位数字 $y_{n-2-i}$ 的双线性相位连乘（允许任意依赖更低位 $a_{\le i}$ 的纠缠相位 $\varphi_i$）。
    - 用**无需 SVD 的 5 行 Frobenius–$2\times 2$ 子式恒等式**给出每步严格收缩 $\|Mx\|_2^2 \le (1-\Delta)\|x\|_2^2$，递减剥离归纳得到主不等式：
@@ -26,13 +26,13 @@
    - **突破 $\sqrt{H}$ 密度墙与 $b \ge 9$ 门槛**：对**任意 $b \ge 3$** 与任意含一对互素差数字的字母表 $A$（例如三进制缺一数字 $\{0,1\}$，或**十进制只用 $\{0,1\}$ 使得 $|E| = 2^{k-1} \approx H^{0.301} \ll \sqrt{H}$**），移位本原特征和均有统一相对幂节省 $O(H^{-\eta})$。
    - **突破 $b \ge 28$ 门槛**：对**任意 $b \ge 2$**（含二进制 $b = 2$、十进制 $b = 10$）与任意内部固定数字和层 $\varepsilon k \le \sum_{j<k} x_j \le (b - 1 - \varepsilon)k$，移位本原特征和均有统一相对幂节省 $O(H^{-\eta})$。
 
-> **TCB 原则**：仓库中所有 Lean 4.36.0 文件均 **0 `sorry`、0 `admit`、0 `native_decide`、0 `Float`、0 自定义 `axiom`**。10 个社区拆题以类型化 `Prop` 接口（`Interfaces.lean`）暴露；社区证明收割完毕后，仅需在 `Harvest.lean` 中填入 10 行适配器即可获得完全无条件纯 Mathlib 定理（公理严格 $\subseteq$ `[propext, Classical.choice, Quot.sound]`）。
+十项任务的 `Prop` 接口集中在 `Interfaces.lean`。装配定理在签名中列出所需输入，例如 `digit_pairing_uniform_contraction` 需要 `PairingStepContractionInput` 与 `DigitPairingMasterInput`。获取并引入具体证明后，用 `#print axioms` 核验最终结论的依赖。 [接口声明](lean/VilenkinDirichletPairing/Interfaces.lean) · [装配源码](lean/VilenkinDirichletPairing/Assembly.lean)
 
 ---
 
 ## 2. 依赖图与 10 个已上线社区任务 / Dependency DAG & Live Community Tasks
 
-所有 10 个子任务均已通过 `www.goldbach.tech` 远端 Lean 4.36.0 (`Mathlib fc4f59e5`) 类型检查（`job_ada2c13161ee20ed19b3f91e`, `10/10 accepted`），**前 8 题全部可完全并行认领**，最后 2 个推论依赖于核心配对链：
+初版记录显示，十个子任务的命题通过了 `www.goldbach.tech` 的远端 Lean 4.36.0 类型检查（Mathlib `fc4f59e5`，任务批次 `job_ada2c13161ee20ed19b3f91e`）。前八题可以并行认领，最后两个推论依赖核心配对链。
 
 ```mermaid
 flowchart TD
@@ -166,7 +166,7 @@ example (hAll : VdpAllInputs) :=
 
 ### 5.1 零依赖数值复验（< 1 秒）
 
-无需安装 Lean 即可立即对全部 10 条形式化命题进行精确数值交叉验证：
+脚本抽查十个任务陈述的有限实例，使用数值计算和误差容限。运行命令如下。
 
 ```bash
 python3 scripts/verify_vdp_statements.py
@@ -179,4 +179,8 @@ lake exe cache get
 lake build
 ```
 
-当 `L-goldbach-vdp-*` 的 10 个社区证明在 `goldbach-proofs` 中全部闭合后，新建 `lean/VilenkinDirichletPairing/Harvest.lean` 按 `Examples.lean` 底部模板填入 10 行构造即可得到完全无条件的 `vdpAllInputs_proved : VdpAllInputs`，并用 `#print axioms` 核验公理严格属于 `[propext, Classical.choice, Quot.sound]`。
+当 `L-goldbach-vdp-*` 的十项证明可供导入时，可用 `Examples.lean` 底部的 `Harvest.lean` 模板构造 `vdpAllInputs_proved : VdpAllInputs`。在合入前，先用 `#check` 核对最终定理的陈述，再用 `#print axioms` 记录实际公理依赖。 [装配模板](lean/VilenkinDirichletPairing/Examples.lean)
+
+## 署名与引用 / Attribution and citation
+
+Visio Vanitas 提交了初版 Lean 框架、使用例与十项 Goldbach.tech 社区任务。初版 Git 提交记录的作者时间为 **2026-12-13 00:24:15（UTC+08:00）**。引用源码时可注明仓库和所用的提交。 [初版提交](https://github.com/OurGoldbachProofs/vilenkin-dirichlet-pairing/commit/e51fdaf) · [Apache-2.0](LICENSE) · [组织仓库规范](https://github.com/OurGoldbachProofs/math-repository-standard)
