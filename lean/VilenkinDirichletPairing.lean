@@ -1,4 +1,5 @@
 import VilenkinDirichletPairing.Defs
 import VilenkinDirichletPairing.Interfaces
 import VilenkinDirichletPairing.Assembly
+import VilenkinDirichletPairing.Upgrades
 import VilenkinDirichletPairing.Examples

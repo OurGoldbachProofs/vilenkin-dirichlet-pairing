@@ -1,0 +1,150 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-vdp2-l2-bilinear-master",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b m : ℕ) (hb : 2 ≤ b) (P Q : Fin m → Fin b → ℝ) (ρ : Fin m → ℝ) (v : ℤ), (∀ i d, 0 ≤ P i d) → (∀ i z, 0 ≤ Q i z) → (∀ i, (∑ d : Fin b, P i d) = 1) → (∀ i, (∑ z : Fin b, Q i z) = 1) → (∀ i, 0 ≤ ρ i) → (∀ (i : Fin m) (x : Fin b → ℂ), (∑ z : Fin b, ‖∑ d : Fin b, ((Real.sqrt (P i d * Q i z) : ℝ) : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((v * (d.1 : ℤ) * (z.1 : ℤ) : ℤ) : ℂ) / (b : ℂ))) * x d‖ ^ 2) ≤ (ρ i) ^ 2 * ∑ d : Fin b, ‖x d‖ ^ 2) → ∀ (φ : ∀ i : Fin m, (Fin i.1 → Fin b) → Fin b → ℂ) (fIn fOut : (Fin m → Fin b) → ℂ), (∀ i pre z, ‖φ i pre z‖ ≤ 1) → ‖∑ a : Fin m → Fin b, ∑ y : Fin m → Fin b, (((∏ i : Fin m, P i (a i) * Q i (y i)) : ℝ) : ℂ) * fIn a * fOut y * ∏ i : Fin m, (φ i (fun t => a ⟨t.1, Nat.lt_trans t.2 i.2⟩) (y i) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((v * ((a i).1 : ℤ) * ((y i).1 : ℤ) : ℤ) : ℂ) / (b : ℂ))))‖ ≤ (∏ i : Fin m, ρ i) * Real.sqrt (∑ a : Fin m → Fin b, (∏ i : Fin m, P i (a i)) * ‖fIn a‖ ^ 2) * Real.sqrt (∑ y : Fin m → Fin b, (∏ i : Fin m, Q i (y i)) * ‖fOut y‖ ^ 2)",
+      "plain_statement": {
+        "zh": "V2 升级 1：L²×L² 双线性逐位配对主定理（解除 fIn/fOut 的 L∞ 有界限制，直接解锁无界算术权、任意稠密子集与全实轴 Fourier 扭曲）",
+        "en": "V2 Upgrade 1: L²×L² Bilinear Master Digit-by-Digit Pairing Inequality (removes L∞ bounds on fIn/fOut, unlocking unbounded weights and dense half-digit subsets)"
+      },
+      "brief": {
+        "zh": "将原版逐位配对主定理 Eq. (8) 的 L∞ 有界输入/输出条件升级为精确的加权 L²(P)×L²(Q) 双线性算子范数界：右端为 (∏ ρ_i) · ‖fIn‖_{L²(P)} · ‖fOut‖_{L²(Q)}。证明沿用完全相同的递减剥离归纳（保留初向量 v^(m) 与终向量 w 的精确 ℓ² 范数），可直接推出原版 L∞ 主定理、全实轴 sup_α Fourier 扭曲界以及任意 L² 有界权（如 Λ, d_k）的双线性相消。",
+        "en": "Upgrade the Master Digit-by-Digit Pairing Inequality (Eq. 8) from L∞-bounded fIn, fOut to the exact weighted L²(P)×L²(Q) bilinear operator-norm bound (∏ ρ_i) * ‖fIn‖_{L²(P)} * ‖fOut‖_{L²(Q)} via the same backward-peeling induction."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp2-shifted-c2-factorization",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b n L ν : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hgap : L + ν + 1 ≤ n) (Ψ : ℤ → ℤ) (v0 h0 : ℤ) (aPre : Fin L → ℕ), (∀ j : Fin L, aPre j < b) → let A0 : ℤ := h0 + ∑ j : Fin L, (aPre j : ℤ) * ((b ^ j.1 : ℕ) : ℤ); (∀ (s : ℕ), L ≤ s → ∀ (u z : ℤ), ((b ^ L : ℕ) : ℤ) ∣ (u - A0) → ((b ^ (s + ν + 1) : ℕ) : ℤ) ∣ (Ψ (u + ((b ^ s : ℕ) : ℤ) * z) - Ψ u - ((b ^ (s + ν) : ℕ) : ℤ) * v0 * z)) → let m := n - L - ν; ∃ (fTop : (Fin n → ℕ) → (Fin (L + ν) → ℕ) → ℂ) (φ : ∀ i : Fin m, (Fin (L + i.1) → ℕ) → ℕ → ℂ), (∀ a ytop, ‖fTop a ytop‖ = 1) ∧ (∀ i pre z, ‖φ i pre z‖ = 1) ∧ ∀ (a y : Fin n → ℕ), (∀ j : Fin L, a ⟨j.1, by have := j.2; omega⟩ = aPre j) → (∀ i : Fin n, a i < b) → (∀ j : Fin n, y j < b) → let A : ℤ := h0 + ∑ i : Fin n, (a i : ℤ) * ((b ^ i.1 : ℕ) : ℤ); let Y : ℤ := ∑ j : Fin n, (y j : ℤ) * ((b ^ j.1 : ℕ) : ℤ); Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((Ψ A * Y : ℤ) : ℂ) / ((b ^ n : ℕ) : ℂ))) = fTop a (fun j => y ⟨m + j.1, by have := j.2; omega⟩) * ∏ i : Fin m, (φ i (fun t => a ⟨t.1, by have := t.2; have := i.2; omega⟩) (y ⟨m - 1 - i.1, by have := i.2; omega⟩) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((((v0 * (a ⟨L + i.1, by have := i.2; omega⟩ : ℤ) * (y ⟨m - 1 - i.1, by have := i.2; omega⟩ : ℤ) : ℤ) : ℂ)) / (b : ℂ))))",
+      "plain_statement": {
+        "zh": "V2 升级 2：通用 ν-偏移 b-进 C² 相位镜像分解引理（统一多点特征、多项式特征、Kloosterman、Weyl 与子群指数 g^x）",
+        "en": "V2 Upgrade 2: Universal ν-shifted b-adic C² mirror-digit factorization (unifies multi-point characters, polynomial characters, Kloosterman, Weyl, and subgroup g^x phases)"
+      },
+      "brief": {
+        "zh": "对任意满足一步 b-进线性化同余 Ψ(u + b^s z) ≡ Ψ(u) + b^{s+ν} v0 z (mod b^{s+ν+1})（s ≥ L，允许有限估值偏移 ν ≥ 0 与前缀长度 L ≥ 1）的整数函数 Ψ，将高 L+ν 位 y 吸收进模 1 相位 fTop(a, ytop)，并把剩余 m = n - L - ν 对低位 a_{L+i} 与偏移镜像高位 y_{m-1-i} 精确分解为下位相位 φ_i(a_{<L+i}, y_{m-1-i}) 乘双线性相位 e_b(v0 a_{L+i} y_{m-1-i})。一次性统一所有 b-进 C² 相位。",
+        "en": "For any integer map Ψ satisfying the one-step ν-shifted b-adic derivative congruence Ψ(u + b^s z) ≡ Ψ(u) + b^{s+ν} v0 z (mod b^{s+ν+1}) for all s ≥ L on the prefix congruence class A0 mod b^L, factor exp(2πi Ψ(A) Y / b^n) into a unit-modulus boundary factor fTop(a, ytop) times m = n - L - ν mirror-paired factors φ_i(a_{<L+i}, y_{m-1-i}) * e_b(v0 a_{L+i} y_{m-1-i})."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp2-archimedean-hybrid-cor",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-vdp-midpoint-linearization",
+        "L-goldbach-vdp-b-adic-inverse-digit-step",
+        "L-goldbach-vdp-pairing-step-contraction",
+        "L-goldbach-vdp2-l2-bilinear-master"
+      ],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b : ℕ) (hb : 3 ≤ b) (A : Finset (Fin b)) (d1 d2 : Fin b), d1 ∈ A → d2 ∈ A → Nat.Coprime ((d1.1 : ℤ) - (d2.1 : ℤ)).natAbs b → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 4 ≤ k) (h0 : ℤ) (a0 : Fin b), Nat.Coprime ((a0.1 : ℤ) + h0).natAbs b → ∀ (χ : DirichletCharacter ℂ (b ^ k)), DirichletCharacter.IsPrimitive χ → let E := (Finset.range (b ^ k)).filter (fun x => x % b = a0.1 ∧ ∀ j : Fin (k - 1), ⟨(x / b ^ (j.1 + 1)) % b, Nat.mod_lt _ (by omega)⟩ ∈ A); (∀ (α : ℝ), ‖∑ x ∈ E, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((α : ℂ) * (x : ℂ))) * starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (b ^ k)))‖ ≤ C * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) ∧ (∀ (q : ℕ) (hq : 1 ≤ q) (ψ : DirichletCharacter ℂ q), DirichletCharacter.IsPrimitive ψ → ‖∑ x ∈ E, ψ (x : ZMod q) * starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (b ^ k)))‖ ≤ C * Real.sqrt (q : ℝ) * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ))",
+      "plain_statement": {
+        "zh": "V2 升级 3：全实轴 Archimedean Fourier 扭曲 sup_α 与任意混合模 q·b^k 特征和幂节省（自动解锁短区间与互素模等差级数）",
+        "en": "V2 Upgrade 3: Uniform real-frequency Archimedean twist sup_α and hybrid-modulus ψ_q(x) χ_{b^k}(x+h0) power saving (unlocks short intervals and coprime APs)"
+      },
+      "brief": {
+        "zh": "利用 e(α(a + b^t y)) = e(αa) e(α b^t y) 精确吸收进 fIn(a), fOut(y)，免费得到全实轴一致的 sup_{α ∈ ℝ} |∑_{x ∈ E} e(αx) χ̄(x + h0)| ≤ C (b^k)^{-η} |E|；再对任意模 q ≥ 1 的本原特征 ψ 展开 Gauss 和 ψ(x) = τ(ψ̄)^{-1} ∑_u ψ̄(u) e(ux/q)（ℓ¹ 范数 ≤ √q），立得任意混合模 ψ_q(x) χ̄_{b^k}(x + h0) 在 q ≪ (b^k)^{2η-ε} 内的非平凡幂节省。",
+        "en": "Since e(α(a + b^t y)) = e(αa) e(α b^t y) is absorbed losslessly into fIn(a) and fOut(y), Eq. (8) holds uniformly over all α ∈ ℝ; expanding any primitive character ψ mod q (q ≥ 1) via its Gauss sum immediately yields the hybrid-modulus saving C √q (b^k)^{-η} |E|."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp2-kloosterman-and-weyl-cor",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-vdp-pairing-step-contraction",
+        "L-goldbach-vdp2-l2-bilinear-master",
+        "L-goldbach-vdp2-shifted-c2-factorization"
+      ],
+      "imports": [],
+      "source": "",
+      "statement": "(∀ (b : ℕ) (hb : 3 ≤ b) (A : Finset (Fin b)) (d1 d2 : Fin b), d1 ∈ A → d2 ∈ A → Nat.Coprime ((d1.1 : ℤ) - (d2.1 : ℤ)).natAbs b → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 4 ≤ k) (a0 : Fin b), Nat.Coprime a0.1 b → ∀ (β : ℤ), Nat.Coprime β.natAbs b → ∀ (α : ℝ), let E := (Finset.range (b ^ k)).filter (fun x => x % b = a0.1 ∧ ∀ j : Fin (k - 1), ⟨(x / b ^ (j.1 + 1)) % b, Nat.mod_lt _ (by omega)⟩ ∈ A); ‖∑ x ∈ E, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((α : ℂ) * (x : ℂ)) + (((β * (ZMod.val ((x : ZMod (b ^ k))⁻¹) : ℤ) : ℤ) : ℂ) / ((b ^ k : ℕ) : ℂ))))‖ ≤ C * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) ∧ (∀ (p : ℕ) (hp : Nat.Prime p) (hp3 : 3 ≤ p) (A : Finset (Fin p)), 2 ≤ A.card → ∀ (f : Polynomial ℤ), (∃ j : ℕ, 2 ≤ j ∧ ¬ ((p : ℤ) ∣ ((j * (j - 1) : ℕ) : ℤ) * f.coeff j)) → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 4 ≤ k) (α : ℝ), let E := (Finset.range (p ^ k)).filter (fun x => ∀ j : Fin k, ⟨(x / p ^ j.1) % p, Nat.mod_lt _ (by omega)⟩ ∈ A); ‖∑ x ∈ E, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((α : ℂ) * (x : ℂ)) + (((f.eval (x : ℤ) : ℤ) : ℂ) / ((p ^ k : ℕ) : ℂ))))‖ ≤ C * ((p ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) ∧ (∀ (p : ℕ) (hp : Nat.Prime p) (hp3 : 3 ≤ p) (A : Finset (Fin p)), 2 ≤ A.card → ∀ (g : ℤ), ((p : ℤ) ∣ (g - 1)) → ¬ (((p ^ 2 : ℕ) : ℤ) ∣ (g - 1)) → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 6 ≤ k) (β : ℤ), Nat.Coprime β.natAbs p → ∀ (α : ℝ), let E := (Finset.range (p ^ k)).filter (fun x => ∀ j : Fin k, ⟨(x / p ^ j.1) % p, Nat.mod_lt _ (by omega)⟩ ∈ A); ‖∑ x ∈ E, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((α : ℂ) * (x : ℂ)) + (((β * g ^ x : ℤ) : ℂ) / ((p ^ k : ℕ) : ℂ))))‖ ≤ C * ((p ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ))",
+      "plain_statement": {
+        "zh": "V2 升级 4：超稀疏数字集上的 Kloosterman 和、无限制根邻域切除任意次多项式 Weyl 和、及模 p^k 子群指数和 e(β g^x / p^k) 幂节省",
+        "en": "V2 Upgrade 4: Sub-√H digital Kloosterman sums, root-excised arbitrary-degree polynomial Weyl sums mod p^k, and subgroup exponential sums e(β g^x / p^k)"
+      },
+      "brief": {
+        "zh": "由通用 ν-偏移 b-进 C² 分解与 L² 配对主定理一次导出三大非线性数字指数和的突破 √H 幂节省（且全部对任意实扭曲 e(αx) 一致）：(1) 任意 b ≥ 3 模 b^k 数字 Kloosterman 和（推出超稀疏 Cantor 集模逆 x⁻¹/b^k 具有幂节省 KS 偏差）；(2) 任意奇素数 p ≥ 3、任意 f'' ≢ 0 (mod p) 多项式的无最低位限制数字 Weyl 和（在 f'' 的 ≤ deg(f)-2 个 p-进根周围切除长度 L = ⌊c k⌋ 前缀，余集用 ν-偏移配对）；(3) 模 p^k 子群指数和 e(β g^x / p^k)（g ≡ 1 + pu mod p²，ν = 2 偏移配对）。",
+        "en": "Apply ν-shifted C² mirror factorization and the L² master pairing bound to establish three sub-√H nonlinear digital exponential sum bounds (all uniform in real twists e(αx)): (1) digital Kloosterman sums mod b^k (b ≥ 3); (2) unconstrained arbitrary-degree polynomial Weyl sums mod p^k via p-adic root-neighborhood prefix excision of f''; (3) subgroup exponential sums e(β g^x / p^k) via ν = 2 shifted pairing."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp2-composite-conductor-waring",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-vdp-midpoint-linearization",
+        "L-goldbach-vdp-b-adic-inverse-digit-step",
+        "L-goldbach-vdp-pairing-step-contraction",
+        "L-goldbach-vdp2-l2-bilinear-master"
+      ],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b : ℕ) (hb : 2 ≤ b) (A A0 : Finset (Fin b)) (d1 d2 : Fin b), d1 ∈ A → d2 ∈ A → Nat.Coprime ((d1.1 : ℤ) - (d2.1 : ℤ)).natAbs b → A0.Nonempty → (∀ a0 ∈ A0, Nat.Coprime a0.1 b) → (∀ (χ : DirichletCharacter ℂ b), χ ≠ 1 → ∃ a1 ∈ A0, ∃ a2 ∈ A0, χ (a1.1 : ZMod b) ≠ χ (a2.1 : ZMod b)) → (∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 1 ≤ k) (χ : DirichletCharacter ℂ (b ^ k)), χ ≠ 1 → let E := (Finset.range (b ^ k)).filter (fun x => ⟨x % b, Nat.mod_lt _ (by omega)⟩ ∈ A0 ∧ ∀ j : Fin (k - 1), ⟨(x / b ^ (j.1 + 1)) % b, Nat.mod_lt _ (by omega)⟩ ∈ A); ‖∑ x ∈ E, χ (x : ZMod (b ^ k))‖ ≤ C * ((DirichletCharacter.conductor χ : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) ∧ (∃ (s0 : ℕ), 1 ≤ s0 ∧ ∀ (s : ℕ), s0 ≤ s → ∀ (k : ℕ) (hk : 1 ≤ k) (c : ZMod (b ^ k)), IsUnit c → let E := (Finset.range (b ^ k)).filter (fun x => ⟨x % b, Nat.mod_lt _ (by omega)⟩ ∈ A0 ∧ ∀ j : Fin (k - 1), ⟨(x / b ^ (j.1 + 1)) % b, Nat.mod_lt _ (by omega)⟩ ∈ A); let count := (Finset.univ.filter (fun tup : Fin s → {x // x ∈ E} => (∏ i : Fin s, ((tup i).1 : ZMod (b ^ k))) = c)).card; |(count : ℝ) - ((E.card : ℝ) ^ s / (Nat.totient (b ^ k) : ℝ))| ≤ (1 / 2) * ((E.card : ℝ) ^ s / (Nat.totient (b ^ k) : ℝ)))",
+      "plain_statement": {
+        "zh": "V2 升级 5：任意合数导子 d∣b^k 的统一幂节省与 (ℤ/b^kℤ)× 上的超稀疏数字乘法 Waring 定理（因子数 s 与 k 无关）",
+        "en": "V2 Upgrade 5: All-conductors (d | b^k) power saving and Composite-Base Multiplicative Digital Waring / Equidistribution Theorem in (ℤ/b^kℤ)× with bounded s independent of k"
+      },
+      "brief": {
+        "zh": "推广至所有非主特征 χ mod b^k（任意合数导子 d = ∏ p_i^{j_i} ∣ b^k）：在最大局部高度 j* 处中点拆分，低高度素因子吸收进下位相位 φ_r，得统一导子幂节省 C · cond(χ)^{-η} · |E|；随后对所有 d∣b^k 做特征展开求和，因 b-光滑 Dirichlet 级数 ∑_{d∣b^∞} d^{1-sη} 在 s > 1/η 时绝对收敛，立得任意底数 b ≥ 2（含十进制 {0,1}）的乘法数字 Waring 定理：存在与 k 无关的常数 s0，使对所有 s ≥ s0 与所有 k ≥ 1，E^s 以相对误差 ≤ 1/2 均匀铺满 (ℤ/b^kℤ)×。",
+        "en": "Extend digit-pairing to all non-principal characters χ mod b^k of arbitrary composite conductor d | b^k by splitting at the maximum local prime-power height j*, yielding C * cond(χ)^{-η} * |E|. Summing over all b-smooth divisors d | b^k converges for bounded s > 1/η (independent of k), proving uniform multiplicative Waring equidistribution E^s = (ℤ/b^kℤ)× for all k ≥ 1."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp2-histogram-and-markov-cor",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-vdp-midpoint-linearization",
+        "L-goldbach-vdp-b-adic-inverse-digit-step",
+        "L-goldbach-vdp-pairing-step-contraction",
+        "L-goldbach-vdp2-l2-bilinear-master"
+      ],
+      "imports": [],
+      "source": "",
+      "statement": "(∀ (b : ℕ) (hb : 2 ≤ b) (ε : ℝ), 0 < ε → ∀ (d1 d2 : Fin b), Nat.Coprime ((d1.1 : ℤ) - (d2.1 : ℤ)).natAbs b → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 4 ≤ k) (cnt : Fin b → ℕ), (∑ d : Fin b, cnt d) = k - 1 → ε * (k : ℝ) ≤ (cnt d1 : ℝ) → ε * (k : ℝ) ≤ (cnt d2 : ℝ) → ∀ (h0 : ℤ) (a0 : Fin b), Nat.Coprime ((a0.1 : ℤ) + h0).natAbs b → ∀ (χ : DirichletCharacter ℂ (b ^ k)), DirichletCharacter.IsPrimitive χ → let E := (Finset.range (b ^ k)).filter (fun x => x % b = a0.1 ∧ ∀ d : Fin b, ((Finset.range (k - 1)).filter (fun j => (x / b ^ (j + 1)) % b = d.1)).card = cnt d); ‖∑ x ∈ E, starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (b ^ k)))‖ ≤ C * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) ∧ (∀ (b : ℕ) (hb : 2 ≤ b), ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 6 ≤ k) (h0 : ℤ) (a0 : Fin b), Nat.Coprime ((a0.1 : ℤ) + h0).natAbs b → ∀ (χ : DirichletCharacter ℂ (b ^ k)), DirichletCharacter.IsPrimitive χ → let E := (Finset.range (b ^ k)).filter (fun x => x % b = a0.1 ∧ (∀ j : Fin (k - 1), (x / b ^ (j.1 + 1)) % b ≤ 1) ∧ (∀ j : Fin (k - 2), ¬ ((x / b ^ (j.1 + 1)) % b = 1 ∧ (x / b ^ (j.1 + 2)) % b = 1))); ‖∑ x ∈ E, starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (b ^ k)))‖ ≤ C * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ))",
+      "plain_statement": {
+        "zh": "V2 升级 6：非独立数字测度幂节省——精确数字直方图（置换轨道）与 Zeckendorf（禁相邻 11）Markov 移位",
+        "en": "V2 Upgrade 6: Non-independent digital measures — exact fixed digit-histogram layers (permutation orbits) and Zeckendorf (no-adjacent-11) Markov shifts"
+      },
+      "brief": {
+        "zh": "将逐位配对突破至两大非独立数字结构（适用于任意底数 b ≥ 2）：(1) 精确固定全部数字频次直方图 cnt : Fin b → ℕ（数字置换轨道），用多项分布倾斜 P(d)=cnt(d)/(k-1)、b 维环面 Fourier 积分（逐位界对 θ 一致）及 Stirling 多项系数下界 ≫ k^{-(b-1)/2} 给出相对幂节省；(2) Zeckendorf（无相邻 11）Markov 移位，对全部奇数位与镜像奇数位作阻隔条件化使偶数位严格独立，再由 Markov 大偏差保证典型轨道含线性比例双自由位 (0,·,0)，直接套用 Eq. (8)。",
+        "en": "Extend digit-by-digit pairing to two non-independent digital structures for all bases b ≥ 2: (1) exact fixed digit-histogram layers (permutation orbits) via multinomial tilting P(d)=cnt(d)/(k-1), torus integration uniform in θ, and Stirling's k^{-(b-1)/2} lower bound; (2) Zeckendorf (no-adjacent-11) Markov shifts via odd-index blocker conditioning plus Markov large deviations."
+      }
+    }
+  ]
+}

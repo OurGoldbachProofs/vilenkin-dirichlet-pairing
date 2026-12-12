@@ -1,4 +1,4 @@
-import VilenkinDirichletPairing.Assembly
+import VilenkinDirichletPairing.Upgrades
 
 /-!
 # Usage Examples (`使用例`) for `VilenkinDirichletPairing`
@@ -122,6 +122,60 @@ example (s_V s_D μ m_inf E : ℝ)
     1 ≤ μ ^ 2 * s_V * s_D :=
   cross_basis_support_uncertainty s_V s_D μ m_inf E hE hsD h1 h2
 
+/-- **Usage Example 6 (`使用例 6 — V2` 全实轴 Fourier 扭曲与混合模 `q · 10^k`)**:
+On base-10 binary-digit integers `{0, 1}`, every real frequency twist `e(α x)` (uniform in
+`α : ℝ`) and every hybrid primitive character `ψ_q(x) * χ̄_{10^k}(x + h0)` (`q ≪ (10^k)^(2η - ε)`)
+enjoys uniform power saving. -/
+theorem example_v2_base10_archimedean_and_hybrid (hV2 : VdpV2Inputs) :
+    let A : Finset (Fin 10) := {⟨0, by decide⟩, ⟨1, by decide⟩}
+    ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧
+      ∀ (k : ℕ) (hk : 4 ≤ k) (h0 : ℤ) (a0 : Fin 10),
+        Nat.Coprime ((a0.1 : ℤ) + h0).natAbs 10 →
+        ∀ (χ : DirichletCharacter ℂ (10 ^ k)), DirichletCharacter.IsPrimitive χ →
+          let E := digitAlphabetSet 10 k (by decide) a0 A
+          (∀ (α : ℝ),
+            ‖∑ x ∈ E, eAdd ((α : ℂ) * (x : ℂ)) *
+              starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (10 ^ k)))‖ ≤
+              C * ((10 ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) ∧
+          (∀ (q : ℕ) (hq : 1 ≤ q) (ψ : DirichletCharacter ℂ q),
+            DirichletCharacter.IsPrimitive ψ →
+            ‖∑ x ∈ E, ψ (x : ZMod q) *
+              starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (10 ^ k)))‖ ≤
+              C * Real.sqrt (q : ℝ) * ((10 ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)) := by
+  intro A
+  exact hV2.archHybrid.archimedean_and_hybrid 10 (by decide) A
+    ⟨1, by decide⟩ ⟨0, by decide⟩ (by simp [A]) (by simp [A]) (by decide)
+
+/-- **Usage Example 7 (`使用例 7 — V2` 突破 `√H` 的十进制 `{0, 1}` 数字 Kloosterman 和)**:
+For `|E| = 2^(k-1) ≪ √(10^k)`, the twisted modular-inverse exponential sum
+`∑_{x ∈ E} e(α x + β x⁻¹ / 10^k)` decays as `O((10^k)^(-η) |E|)` uniformly in `α ∈ ℝ`. -/
+theorem example_v2_base10_kloosterman (hV2 : VdpV2Inputs) :
+    let A : Finset (Fin 10) := {⟨0, by decide⟩, ⟨1, by decide⟩}
+    ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧
+      ∀ (k : ℕ) (hk : 4 ≤ k) (a0 : Fin 10), Nat.Coprime a0.1 10 →
+        ∀ (β : ℤ), Nat.Coprime β.natAbs 10 → ∀ (α : ℝ),
+          let E := digitAlphabetSet 10 k (by decide) a0 A
+          ‖∑ x ∈ E, eAdd (((α : ℂ) * (x : ℂ)) +
+              (((β * (ZMod.val ((x : ZMod (10 ^ k))⁻¹) : ℤ) : ℤ) : ℂ) / ((10 ^ k : ℕ) : ℂ)))‖ ≤
+            C * ((10 ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ) := by
+  intro A
+  exact hV2.klooWeyl.kloosterman 10 (by decide) A
+    ⟨1, by decide⟩ ⟨0, by decide⟩ (by simp [A]) (by simp [A]) (by decide)
+
+/-- **Usage Example 8 (`使用例 8 — V2` 十进制 Zeckendorf 无相邻 `11` Markov 移位)**:
+Base-10 integers with digits in `{0, 1}` and no adjacent `"11"` (Hausdorff dimension
+`log₁₀ φ ≈ 0.209 ≪ 0.5`) still achieve uniform power saving on all shifted primitive characters
+mod `10^k`. -/
+theorem example_v2_base10_zeckendorf (hV2 : VdpV2Inputs) :
+    ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧
+      ∀ (k : ℕ) (hk : 6 ≤ k) (h0 : ℤ) (a0 : Fin 10),
+        Nat.Coprime ((a0.1 : ℤ) + h0).natAbs 10 →
+        ∀ (χ : DirichletCharacter ℂ (10 ^ k)), DirichletCharacter.IsPrimitive χ →
+          let E := zeckendorfDigitSet 10 k a0
+          ‖∑ x ∈ E, starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (10 ^ k)))‖ ≤
+            C * ((10 ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ) :=
+  hV2.histMarkov.zeckendorf_markov 10 (by decide)
+
 /-!
 ## Community Harvest Template (`社区成果收割模板`)
 
@@ -129,7 +183,7 @@ Once the 10 community tasks (`L-goldbach-vdp-*`) are proved on `https://www.gold
 and archived in `goldbach-proofs`, drop a `Harvest.lean` file with:
 
 ```lean
-import VilenkinDirichletPairing.Assembly
+import VilenkinDirichletPairing.Upgrades
 -- import the 10 proved community modules from goldbach-proofs
 
 namespace VilenkinDirichletPairing

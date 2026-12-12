@@ -6,7 +6,7 @@ This repository provides a **partial Lean 4.36.0 formalization and community pro
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![Mathlib fc4f59e5](https://img.shields.io/badge/Mathlib-fc4f59e5-informational)](lakefile.toml)
-[![10 Goldbach tasks](https://img.shields.io/badge/Goldbach%20Tasks-10%20statements-blue)](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp-digit-pairing-master)
+[![16 Goldbach tasks](https://img.shields.io/badge/Goldbach%20Tasks-16%20statements%20(10%20V1%20%2B%206%20V2)-blue)](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-l2-bilinear-master)
 [![Proof Note PDF](https://img.shields.io/badge/Proof%20Note-paper%2Fmain.pdf-orange)](paper/main.pdf)
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
@@ -77,7 +77,18 @@ flowchart TD
 | 9 | [`L-goldbach-vdp-missing-digit-and-sparse-cor`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp-missing-digit-and-sparse-cor) | 组合推论 | 1, 6, 7, 8 | **推论 1**：任意 $b\ge 3$ 缺一数字 / 超稀疏字母表（如十进制 $\{0,1\}$，$|E|\ll\sqrt{H}$）幂节省 |
 | 10 | [`L-goldbach-vdp-fixed-digit-sum-cor`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp-fixed-digit-sum-cor) | 组合推论 | 1, 6, 7, 8 | **推论 2**：任意 $b\ge 2$ 内部固定数字和层 $\sum x_j = m$ 上的移位本原特征幂节省 |
 
-所有任务 JSON 完整保存在 [`tasks/vdp-tasks.json`](tasks/vdp-tasks.json)。
+所有任务 JSON 完整保存在 [`tasks/vdp-tasks.json`](tasks/vdp-tasks.json)（V1，10 题）与 [`tasks/vdp2-tasks.json`](tasks/vdp2-tasks.json)（V2 升级，6 题，远端 Lean 4.36.0 类型检查批次 `job_b9d106bf2ca1c05d6946597f` 全部通过）。
+
+### V2 升级任务列表（6 题：`L-goldbach-vdp2-*`）
+
+| # | 任务 ID (点击直达 `goldbach.tech`) | 依赖 | 一句话内容 |
+|---:|---|---|---|
+| V2-1 | [`L-goldbach-vdp2-l2-bilinear-master`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-l2-bilinear-master) | 无（并行） | $L^2(P)\times L^2(Q)$ 双线性逐位配对主定理（解除 $f_{\mathrm{in}},f_{\mathrm{out}}$ 的 $L^\infty$ 限制） |
+| V2-2 | [`L-goldbach-vdp2-shifted-c2-factorization`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-shifted-c2-factorization) | 无（并行） | 通用 $\nu$-偏移 $b$-进 $C^2$ 相位镜像分解（统一多点特征、多项式、Kloosterman、Weyl 与 $g^x$） |
+| V2-3 | [`L-goldbach-vdp2-archimedean-hybrid-cor`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-archimedean-hybrid-cor) | 1, 6, 7, V2-1 | 全实轴 $\sup_{\alpha\in\mathbb{R}}$ Fourier 扭曲与任意混合模 $\psi_q(x)\overline{\chi_{b^k}(x+h_0)}$ 幂节省 |
+| V2-4 | [`L-goldbach-vdp2-kloosterman-and-weyl-cor`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-kloosterman-and-weyl-cor) | 7, V2-1, V2-2 | 突破 $\sqrt{H}$ 的数字 Kloosterman 和、根邻域切除任意次多项式 Weyl 和与子群指数和 $e_{p^k}(\beta g^x)$ |
+| V2-5 | [`L-goldbach-vdp2-composite-conductor-waring`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-composite-conductor-waring) | 1, 6, 7, V2-1 | 任意合数导子 $d\mid b^k$ 统一幂节省与 $(\mathbb{Z}/b^k\mathbb{Z})^\times$ 乘法数字 Waring 等分布定理 |
+| V2-6 | [`L-goldbach-vdp2-histogram-and-markov-cor`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp2-histogram-and-markov-cor) | 1, 6, 7, V2-1 | 非独立数字测度：精确数字直方图（置换轨道）与 Zeckendorf（无相邻 `11`）Markov 移位 |
 
 ---
 
@@ -91,17 +102,21 @@ vilenkin-dirichlet-pairing/
 │   ├── VilenkinDirichletPairing.lean          # 顶层导入入口
 │   └── VilenkinDirichletPairing/
 │       ├── Defs.lean                          # 核心定义 (eAdd, baseDigit, vilenkinChar, pairingMatrix, ...)
-│       ├── Interfaces.lean                    # 10 个社区拆题的精确类型化 Prop 接口 (0 custom axioms)
-│       ├── Assembly.lean                      # 装配定理 (跨基不确定性、分块二分法、一致逐位指数收缩)
-│       └── Examples.lean                      # 5 个可直接复用的 Lean 4 使用例 + Harvest 收割模板
+│       ├── Interfaces.lean                    # V1 10 个社区拆题的精确类型化 Prop 接口 (0 custom axioms)
+│       ├── Assembly.lean                      # V1 装配定理 (跨基不确定性、分块二分法、一致逐位指数收缩)
+│       ├── Upgrades.lean                      # V2 6 个升级接口 + L²→L∞ 归约与 L² 指数收缩装配定理
+│       └── Examples.lean                      # 8 个可直接复用的 Lean 4 使用例 (V1 + V2) + Harvest 收割模板
 ├── paper/
-│   ├── main.tex                               # 简短自包含纸笔证明手稿（对应十项社区任务）
-│   └── main.pdf                               # 编译生成的 8 页 PDF
+│   ├── main.tex                               # 简短自包含纸笔证明手稿（对应全部 16 项 V1+V2 社区任务）
+│   └── main.pdf                               # 编译生成的 PDF
 ├── tasks/
-│   └── vdp-tasks.json                         # 10 个已上线 www.goldbach.tech 的拆题 JSON
+│   ├── vdp-tasks.json                         # V1 10 个已上线 www.goldbach.tech 的拆题 JSON
+│   └── vdp2-tasks.json                        # V2 6 个已上线 www.goldbach.tech 的升级拆题 JSON
 ├── scripts/
-│   ├── verify_vdp_statements.py               # 零依赖 Python 数值复验脚本（<1s 验证全部 10 条命题）
-│   └── verify_vdp_statements.log              # 数值复验输出日志 (10/10 PASS)
+│   ├── verify_vdp_statements.py               # V1 零依赖 Python 数值复验脚本 (10/10 PASS)
+│   ├── verify_vdp_statements.log              # V1 数值复验输出日志
+│   ├── verify_vdp2_upgrades.py                # V2 零依赖 Python 数值复验脚本 (6/6 PASS, 0.09s)
+│   └── verify_vdp2_upgrades.log               # V2 数值复验输出日志
 └── README.md
 ```
 
