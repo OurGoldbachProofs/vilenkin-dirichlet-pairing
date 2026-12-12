@@ -1,0 +1,225 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-vdp-midpoint-linearization",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b k : ℕ) (hb : 2 ≤ b) (hk : 2 ≤ k) (χ : DirichletCharacter ℂ (b ^ k)), let n := k / 2; let t := k - n; ∃ c : ℤ, (DirichletCharacter.IsPrimitive χ → Nat.Coprime c.natAbs b) ∧ ∀ (a u y : ℤ), (a : ZMod (b ^ n)) * (u : ZMod (b ^ n)) = 1 → χ ((a + ((b ^ t : ℕ) : ℤ) * y : ℤ) : ZMod (b ^ k)) = χ (a : ZMod (b ^ k)) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((c * u * y : ℤ) : ℂ) / ((b ^ n : ℕ) : ℂ)))",
+      "plain_statement": {
+        "zh": "任意底数 b^k 的中点 b-进线性化引理（满导子 Dirichlet 特征在高半段数字上退化为加性特征）",
+        "en": "Arbitrary-base b^k midpoint b-adic linearization of Dirichlet characters on the upper half of digits"
+      },
+      "brief": {
+        "zh": "设 b ≥ 2，k ≥ 2，n = ⌊k/2⌋，t = k - n（故 2t ≥ k），χ 为模 b^k 的 Dirichlet 特征。证明存在整数 c（当 χ 本原时满足 gcd(|c|, b) = 1），使得对任意在 ZMod (b^n) 中互逆的 a, u 以及任意高位整数 y，有 χ(a + b^t y) = χ(a) · exp(2πi c u y / b^n)。这是任意底数 Vilenkin–Dirichlet 跨基相干界与逐位配对定理的代数起点。",
+        "en": "For b ≥ 2, k ≥ 2, n = k/2, t = k - n (so 2t ≥ k), and any DirichletCharacter ℂ (b^k), prove there exists c : ℤ (with gcd(|c|, b) = 1 when χ is primitive) such that χ(a + b^t y) = χ(a) * exp(2πi c u y / b^n) whenever a * u = 1 in ZMod (b^n). This is the algebraic engine behind arbitrary-base cross-basis coherence and digit-by-digit pairing."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-block-selection",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b h : ℕ) (hb : 2 ≤ b) (hh : 2 ≤ h) (χ : DirichletCharacter ℂ (b ^ h)) (c : ℤ), (∀ z : ℤ, χ ((1 + ((b ^ (h - 1) : ℕ) : ℤ) * z : ℤ) : ZMod (b ^ h)) = Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((c * z : ℤ) : ℂ) / (b : ℂ)))) → ∀ (r : Fin h → ℕ) (a : ℕ), a < b → Nat.Coprime a b → ¬ ((b : ℤ) ∣ (a : ℤ) * (r ⟨h - 1, by omega⟩ : ℤ) - c) → (∑ x ∈ (Finset.range (b ^ h)).filter (fun x => x % b = a), Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (∑ j : Fin h, (((r j * ((x / b ^ j.1) % b) : ℕ) : ℂ) / (b : ℂ)))) * starRingEnd ℂ (χ (x : ZMod (b ^ h)))) = 0",
+      "plain_statement": {
+        "zh": "任意底数 Vilenkin–Dirichlet 交叉基的精确顶位与导子分块选择律（a·s ≢ c mod b 时严格为零）",
+        "en": "Exact top-digit and conductor block-selection vanishing law for arbitrary-base Vilenkin–Dirichlet cross-basis"
+      },
+      "brief": {
+        "zh": "设 b ≥ 2，h ≥ 2，χ 为模 b^h 的 Dirichlet 特征，其在末层核 J_h = 1 + b^{h-1}ℤ 上满足 χ(1 + b^{h-1} z) = exp(2πi c z / b)。固定最低位单位 a < b（(a,b)=1）与数字频率向量 r : Fin h → ℕ，若 a · r_{h-1} ≢ c (mod b)，则对应固定最低位纤维上的 Vilenkin–Dirichlet 内积严格等于 0。证明思路：在 x ↦ x(1 + b^{h-1} z) 轨道上对 z ∈ {0,...,b-1} 求几何和。",
+        "en": "For b ≥ 2, h ≥ 2, χ mod b^h with χ(1 + b^{h-1} z) = exp(2πi c z / b), unit lowest digit a < b, and digit-frequency vector r, prove that the fixed-lowest-digit Vilenkin–Dirichlet inner product vanishes identically whenever a * r_{h-1} ≢ c (mod b), by summing along orbits of 1 + b^{h-1} z."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-full-conductor-nonvanishing",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b h : ℕ) (hb : 3 ≤ b) (hh : 2 ≤ h) (χ : DirichletCharacter ℂ (b ^ h)) (c : ℤ), DirichletCharacter.IsPrimitive χ → (∀ z : ℤ, χ ((1 + ((b ^ (h - 1) : ℕ) : ℤ) * z : ℤ) : ZMod (b ^ h)) = Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((c * z : ℤ) : ℂ) / (b : ℂ)))) → ∀ (r : Fin h → ℕ) (a : ℕ), a < b → Nat.Coprime a b → Nat.Coprime (r ⟨h - 1, by omega⟩) b → ((b : ℤ) ∣ (a : ℤ) * (r ⟨h - 1, by omega⟩ : ℤ) - c) → (∑ x ∈ (Finset.range (b ^ h)).filter (fun x => x % b = a), Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (∑ j : Fin h, (((r j * ((x / b ^ j.1) % b) : ℕ) : ℂ) / (b : ℂ)))) * starRingEnd ℂ (χ (x : ZMod (b ^ h)))) ≠ 0",
+      "plain_statement": {
+        "zh": "任意底数 b ≥ 3 满导子 Vilenkin–Dirichlet 交叉基在允许分块内处处非零（Galois 轨道共轭定理）",
+        "en": "Universal Galois-conjugate non-vanishing of full-conductor Vilenkin–Dirichlet cross-basis entries for all bases b ≥ 3"
+      },
+      "brief": {
+        "zh": "对所有底数 b ≥ 3、高度 h ≥ 2、任意本原特征 χ mod b^h 以及与 b 互素的顶位频率 s = r_{h-1}，在唯一允许的最低位单位 a（满足 a·s ≡ c mod b）上，交叉基内积恒严格非零。证明思路：在纤维 a·K（K = ker(G_h → G_1)）上归一化 Fourier 系数平方和为 1，当 b 奇或 4∣b 时 K 循环且所有本原延拓在固定 ζ_b 的 Galois 群下同轨；当 2 ∥ b 时分解 K = ⟨ε⟩ × K' 并用无进位对证明两个符号投影均非零。",
+        "en": "For every base b ≥ 3, height h ≥ 2, primitive χ mod b^h, and unit top frequency r_{h-1}, prove that the allowed Vilenkin–Dirichlet entry (at a * r_{h-1} ≡ c mod b) is strictly nonzero via Galois conjugacy on K = ker(G_h → G_1) (plus the carry-free sign split when 2 ∥ b)."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-transfer-op-asymptotic",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b : ℕ) (hb : 2 ≤ b), let g : ℝ → ℝ := fun u => ‖((b : ℂ)⁻¹) * ∑ d ∈ Finset.range b, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((d : ℂ) * (u : ℂ)))‖; let D : ℝ → ℝ := fun x => ∑ j ∈ Finset.range b, g ((x + (j : ℝ)) / (b : ℝ)); let F : ℕ → ℝ → ℝ := fun a x => ∑ j ∈ Finset.range b, g ((x + (j : ℝ) - (a : ℝ)) / (b : ℝ)) * D ((x + (j : ℝ)) / (b : ℝ)); (∀ x : ℝ, D x ≤ D (1 / 2)) ∧ D (1 / 2) ≤ (2 / Real.pi) * (2 + Real.log (b : ℝ)) ∧ ∀ (C : ℝ), (∀ a < b, ∀ x : ℝ, F a x ≤ C) → ∀ (n : ℕ) (w : Fin n → ℕ), (∑ j ∈ Finset.range (b ^ n), ∏ i : Fin n, g ((((b ^ i.1 * j : ℕ) : ℝ) / ((b ^ n : ℕ) : ℝ)) - ((w i : ℝ) / (b : ℝ)))) ≤ C ^ (n / 2) * (D (1 / 2)) ^ (n % 2)",
+      "plain_statement": {
+        "zh": "任意底数二步转移算子上界与 D_b(1/2) ≤ (2/π)(2 + log b) 渐近定理（推出 γ_b → 1/2）",
+        "en": "Arbitrary-base two-step transfer operator bound and D_b(1/2) ≤ (2/π)(2 + log b) implying γ_b → 1/2"
+      },
+      "brief": {
+        "zh": "对任意底数 b ≥ 2，定义单步数字核 g(u) = |(1/b) ∑_{d<b} e(du)|，一步算子和 D(x) = ∑_{j<b} g((x+j)/b) 与两步算子和 F_a(x) = ∑_{j<b} g((x+j-a)/b) D((x+j)/b)。证明：(1) D(x) 在 x = 1/2 处取全局最大且 D(1/2) ≤ (2/π)(2 + log b)；(2) 若 F_a(x) ≤ C 一致成立，则任意 n 位数字词的 ℓ^1 转移积和至多为 C^{⌊n/2⌋} D(1/2)^{n mod 2}，直接推出相干指数 γ_b = 1/2 - (1/4) log_b C_b → 1/2。",
+        "en": "For any base b ≥ 2, define g(u) = |(1/b) ∑_{d<b} e(du)|, D(x) = ∑_{j<b} g((x+j)/b), and F_a(x) = ∑_{j<b} g((x+j-a)/b) D((x+j)/b). Prove (1) D(x) ≤ D(1/2) ≤ (2/π)(2 + log b) for all x ∈ ℝ; (2) whenever F_a(x) ≤ C uniformly, the n-digit transfer product sum is at most C^{n/2} * D(1/2)^{n % 2}, yielding γ_b → 1/2."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-top-row-l1-identity",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b k : ℕ) (hb : 2 ≤ b) (hk : 2 ≤ k) (χ : DirichletCharacter ℂ (b ^ k)), DirichletCharacter.IsPrimitive χ → DirichletCharacter.Odd χ → let H := b ^ k; let unitsH := (Finset.range H).filter (fun x => Nat.Coprime x b); let unitsB := (Finset.range b).filter (fun l => Nat.Coprime l b); let U : ℕ → ℂ := fun l => ((Nat.totient H : ℂ)⁻¹) * ∑ x ∈ unitsH, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((l * (x / b ^ (k - 1)) : ℕ) : ℂ) / (b : ℂ))) * starRingEnd ℂ (χ (x : ZMod H)); let τ : ℂ := ∑ x ∈ unitsH, starRingEnd ℂ (χ (x : ZMod H)) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((x : ℂ) / (H : ℂ))); let Scot : ℂ := ((Real.pi : ℂ) / (H : ℂ)) * ∑ x ∈ unitsH, χ (x : ZMod H) * (((Real.cos (Real.pi * (x : ℝ) / (H : ℝ)) : ℝ) : ℂ) / ((Real.sin (Real.pi * (x : ℝ) / (H : ℝ)) : ℝ) : ℂ)); (∑ l ∈ unitsB, U l / (1 - Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * ((l : ℂ) / (b : ℂ))))) = ((b : ℂ) * τ / (2 * (Real.pi : ℂ) * Complex.I * (Nat.totient H : ℂ))) * Scot",
+      "plain_statement": {
+        "zh": "任意底数顶位行线性组合精确恢复奇特征余切和 / L(1, χ) 恒等式",
+        "en": "Exact top-digit cross-basis row identity recovering the odd-character cotangent sum / L(1, χ)"
+      },
+      "brief": {
+        "zh": "设 b ≥ 2，k ≥ 2，H = b^k，χ 为模 H 的奇本原 Dirichlet 特征。证明所有顶位单位频率行 U_l 的加权和 ∑_{(l,b)=1} U_l / (1 - e(-l/b)) 严格等于 (b τ(χ̄) / (2πi φ(H))) · (π/H) ∑_{1 ≤ x < H, (x,b)=1} χ(x) cot(πx/H)。这是下界 μ_{b,k} ≫ (log log H)/√H 的精确有限代数核心。",
+        "en": "For b ≥ 2, k ≥ 2, H = b^k, and any primitive odd character χ mod H, prove the exact finite identity ∑_{(l,b)=1} U_l / (1 - e(-l/b)) = (b τ(χ̄) / (2πi φ(H))) * (π/H) ∑_{x<H, (x,b)=1} χ(x) cot(πx/H), which is the exact finite algebraic core of the lower bound μ_{b,k} ≫ (log log H)/√H."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-b-adic-inverse-digit-step",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b n : ℕ) (hb : 2 ≤ b) (hn : 2 ≤ n) (c h0 : ℤ) (a0 : ℕ), a0 < b → Nat.Coprime ((a0 : ℤ) + h0).natAbs b → ∀ (v0 : ℤ), (((a0 : ℤ) + h0 : ℤ) : ZMod b) * (v0 : ZMod b) = 1 → ∃ (φ : ∀ i : Fin (n - 1), (Fin (i.1 + 1) → ℕ) → ℕ → ℂ) (φtop : ℕ → ℂ), (∀ i pre z, ‖φ i pre z‖ = 1) ∧ (∀ z, ‖φtop z‖ = 1) ∧ ∀ (a y : Fin n → ℕ), a ⟨0, by omega⟩ = a0 → (∀ i : Fin n, a i < b) → (∀ j : Fin n, y j < b) → let A : ℤ := h0 + ∑ i : Fin n, ((a i : ℤ) * ((b ^ i.1 : ℕ) : ℤ)); let Y : ℤ := ∑ j : Fin n, ((y j : ℤ) * ((b ^ j.1 : ℕ) : ℤ)); ∀ (u0 : ℤ), (A : ZMod (b ^ n)) * (u0 : ZMod (b ^ n)) = 1 → Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (((c * u0 * Y : ℤ) : ℂ) / ((b ^ n : ℕ) : ℂ))) = φtop (y ⟨n - 1, by omega⟩) * ∏ i : Fin (n - 1), (φ i (fun t => a ⟨t.1, by have := t.2; have := i.2; omega⟩) (y ⟨n - 2 - i.1, by have := i.2; omega⟩) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((((c * v0 * v0 * (a ⟨i.1 + 1, by have := i.2; omega⟩ : ℤ) * (y ⟨n - 2 - i.1, by have := i.2; omega⟩ : ℤ) : ℤ) : ℂ)) / (b : ℂ))))",
+      "plain_statement": {
+        "zh": "b-进逆元的逐位镜像配对展开引理：将 e(-c A⁻¹ Y / b^n) 精确分解为低位 a_{i+1} 与镜像高位 y_{n-2-i} 的双线性相位连乘",
+        "en": "Exact b-adic inverse digit-by-digit mirror factorization of exp(-2πi c A⁻¹ Y / b^n)"
+      },
+      "brief": {
+        "zh": "基于模 b^{i+1} 的 Hensel 一步求逆恒等式 (u + b^i d)⁻¹ ≡ u⁻¹ - b^i d u⁻² (mod b^{i+1})（i ≥ 1），将中点线性化相位 exp(-2πi c (a + h_0)⁻¹ y / b^n) 精确分解为：一个仅依赖更低位 a_{≤i} 与 y_{n-2-i} 的单位模相位 φ_i，乘以低位数字 a_{i+1} 与镜像高位数字 y_{n-2-i} 的纯双线性相位 exp(2πi v a_{i+1} y_{n-2-i} / b)（其中 v = c (a_0 + h_0)⁻² mod b）。",
+        "en": "Using the 1-step Hensel inverse identity (u + b^i d)⁻¹ ≡ u⁻¹ - b^i d u⁻² (mod b^{i+1}) for i ≥ 1, factor the midpoint linearization phase exp(-2πi c (a + h_0)⁻¹ y / b^n) into unit-modulus lower-digit phases φ_i(a_{≤i}, y_{n-2-i}) times exact mirror-digit bilinear phases exp(2πi v a_{i+1} y_{n-2-i} / b) with v = c (a_0 + h_0)⁻² mod b."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-pairing-step-contraction",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b : ℕ) (hb : 2 ≤ b) (P Q : Fin b → ℝ) (v : ℤ), (∀ d, 0 ≤ P d) → (∀ z, 0 ≤ Q z) → (∑ d : Fin b, P d) = 1 → (∑ z : Fin b, Q z) = 1 → let M : Fin b → Fin b → ℂ := fun z d => ((Real.sqrt (P d * Q z) : ℝ) : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((v * (d.1 : ℤ) * (z.1 : ℤ) : ℤ) : ℂ) / (b : ℂ))); (∀ x : Fin b → ℂ, (∑ z : Fin b, ‖∑ d : Fin b, M z d * x d‖ ^ 2) ≤ ∑ d : Fin b, ‖x d‖ ^ 2) ∧ ∀ (d1 d2 z1 z2 : Fin b), let Δ : ℝ := P d1 * P d2 * Q z1 * Q z2 * ‖(1 : ℂ) - Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((v * ((d1.1 : ℤ) - (d2.1 : ℤ)) * ((z1.1 : ℤ) - (z2.1 : ℤ)) : ℤ) : ℂ) / (b : ℂ)))‖ ^ 2; ∀ x : Fin b → ℂ, (∑ z : Fin b, ‖∑ d : Fin b, M z d * x d‖ ^ 2) ≤ (1 - Δ) * ∑ d : Fin b, ‖x d‖ ^ 2",
+      "plain_statement": {
+        "zh": "单步 b×b 数字配对矩阵的显式严格算子范数收缩引理（‖Mx‖₂² ≤ (1 - Δ)‖x‖₂²，仅需初等 Frobenius–2×2 子式恒等式）",
+        "en": "Explicit strict ℓ²→ℓ² operator-norm contraction for the single-step b×b digit-pairing matrix via Frobenius 2×2 minor deficit"
+      },
+      "brief": {
+        "zh": "对任意底数 b ≥ 2、概率分布 P, Q : Fin b → ℝ≥0（和为 1）及整数 v，定义 M_{z,d} = √(P(d)Q(z)) e(vdz/b)。证明：(1) ‖Mx‖₂² ≤ ‖x‖₂²；(2) 对任意一对行列 (d1,d2,z1,z2)，记 Δ = P(d1)P(d2)Q(z1)Q(z2)|1 - e(v(d1-d2)(z1-z2)/b)|²，恒有 ‖Mx‖₂² ≤ (1 - Δ)‖x‖₂²。提示：利用无需奇异值分解的 5 行恒等式 ‖M‖_F⁴ - ‖M*M‖_F² = (1/2) ∑ |M_{z1,d1}M_{z2,d2} - M_{z1,d2}M_{z2,d1}|² ≥ 2Δ，结合 Cauchy–Schwarz 得 ‖Mx‖₂⁴ ≤ (1 - 2Δ)‖x‖₂⁴ ≤ (1 - Δ)²‖x‖₂⁴。",
+        "en": "For M_{z,d} = √(P(d)Q(z)) e(vdz/b) with probability weights P, Q on Fin b, prove (1) ‖Mx‖₂² ≤ ‖x‖₂², and (2) ‖Mx‖₂² ≤ (1 - Δ)‖x‖₂² for Δ = P(d1)P(d2)Q(z1)Q(z2)|1 - e(v(d1-d2)(z1-z2)/b)|². Hint: elementary 5-line identity ‖M‖_F⁴ - ‖M*M‖_F² = (1/2) ∑ |det 2×2|² ≥ 2Δ plus Cauchy–Schwarz (no SVD needed!)."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-digit-pairing-master",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b m : ℕ) (hb : 2 ≤ b) (P Q : Fin m → Fin b → ℝ) (ρ : Fin m → ℝ) (v : ℤ), (∀ i d, 0 ≤ P i d) → (∀ i z, 0 ≤ Q i z) → (∀ i, (∑ d : Fin b, P i d) = 1) → (∀ i, (∑ z : Fin b, Q i z) = 1) → (∀ i, 0 ≤ ρ i) → (∀ (i : Fin m) (x : Fin b → ℂ), (∑ z : Fin b, ‖∑ d : Fin b, ((Real.sqrt (P i d * Q i z) : ℝ) : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((v * (d.1 : ℤ) * (z.1 : ℤ) : ℤ) : ℂ) / (b : ℂ))) * x d‖ ^ 2) ≤ (ρ i) ^ 2 * ∑ d : Fin b, ‖x d‖ ^ 2) → ∀ (φ : ∀ i : Fin m, (Fin i.1 → Fin b) → Fin b → ℂ) (fIn : (Fin m → Fin b) → ℂ) (fOut : (Fin m → Fin b) → ℂ), (∀ i pre z, ‖φ i pre z‖ ≤ 1) → (∀ a, ‖fIn a‖ ≤ 1) → (∀ y, ‖fOut y‖ ≤ 1) → ‖∑ a : Fin m → Fin b, ∑ y : Fin m → Fin b, (((∏ i : Fin m, P i (a i) * Q i (y i)) : ℝ) : ℂ) * fIn a * fOut y * ∏ i : Fin m, (φ i (fun t => a ⟨t.1, Nat.lt_trans t.2 i.2⟩) (y i) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((v * ((a i).1 : ℤ) * ((y i).1 : ℤ) : ℤ) : ℂ) / (b : ℂ))))‖ ≤ ∏ i : Fin m, ρ i",
+      "plain_statement": {
+        "zh": "逐位配对主定理（Eq. 8）：含任意下位纠缠相位 φ_i(a_{<i}, y_i) 的多层独立数字期望严格受控于逐层算子范数连乘 ∏ ρ_i",
+        "en": "Master Digit-by-Digit Pairing Inequality (Eq. 8): multi-step expectation with arbitrary lower-digit entangled phases bounded by ∏ ρ_i"
+      },
+      "brief": {
+        "zh": "T3 最核心的通用引理（Eq. 8）：设 m 层独立低位/高位数字概率分布为 P_i, Q_i，每层配对矩阵的 ℓ²→ℓ² 算子范数不超过 ρ_i，允许存在任意依赖更低位 a_{<i} 与当前高位 y_i 的 1-有界复杂相位 φ_i(a_{<i}, y_i) 以及输入/输出 1-有界相位 fIn(a), fOut(y)。通过对层数 m 做递减剥离归纳（每步按未动低位与已出高位直和分块，将 φ_i 作为对角酉/收缩乘子吸收进向量），证明整体双线性期望的模严格不超过 ∏_{i<m} ρ_i。",
+        "en": "Core general theorem of T3 (Eq. 8): given m paired digit distributions P_i, Q_i with step ℓ²→ℓ² norm ≤ ρ_i and arbitrary 1-bounded lower-digit entangled phases φ_i(a_{<i}, y_i), prove by backward peeling induction (direct-sum block decomposition absorbing φ_i as diagonal contractions) that the overall bilinear expectation has modulus ≤ ∏_{i<m} ρ_i."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-missing-digit-and-sparse-cor",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-vdp-midpoint-linearization",
+        "L-goldbach-vdp-b-adic-inverse-digit-step",
+        "L-goldbach-vdp-pairing-step-contraction",
+        "L-goldbach-vdp-digit-pairing-master"
+      ],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b : ℕ) (hb : 3 ≤ b) (A : Finset (Fin b)) (d1 d2 : Fin b), d1 ∈ A → d2 ∈ A → Nat.Coprime ((d1.1 : ℤ) - (d2.1 : ℤ)).natAbs b → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k : ℕ) (hk : 4 ≤ k) (h0 : ℤ) (a0 : Fin b), Nat.Coprime ((a0.1 : ℤ) + h0).natAbs b → ∀ (χ : DirichletCharacter ℂ (b ^ k)), DirichletCharacter.IsPrimitive χ → let E := (Finset.range (b ^ k)).filter (fun x => x % b = a0.1 ∧ ∀ j : Fin (k - 1), ⟨(x / b ^ (j.1 + 1)) % b, Nat.mod_lt _ (by omega)⟩ ∈ A); ‖∑ x ∈ E, starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (b ^ k)))‖ ≤ C * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)",
+      "plain_statement": {
+        "zh": "推论 1（突破 √H 密度壁垒）：任意底数 b ≥ 3、任意含一对互素差数字的字母表 A（含缺一数字及十进制 {0,1} 超稀疏集），本原特征移位和均有相对幂节省 O(H^{-η})",
+        "en": "Corollary 1 (Sub-√H Sparse Alphabet & Missing-Digit Power Saving): for any base b ≥ 3 and alphabet A containing two digits with coprime difference, shifted primitive characters mod b^k enjoy power saving O((b^k)^{-η})"
+      },
+      "brief": {
+        "zh": "组合中点线性化、b-进逆元展开、单步收缩与逐位配对主定理：只要底数 b ≥ 3 且数字字母表 A 含一对差与 b 互素的数字（例如任意底数 b ≥ 3 缺一数字，或 b ≥ 5 时仅用 {0,1} 使得 |E| = 2^k ≪ √H），对任意固定平移 h0 与任意满导子本原特征 χ mod b^k，在 E 上的归一化特征和均满足相对幂节省 C · (b^k)^{-η}（完全绕开单行 ℓ¹ 的 b ≥ 9 门槛与 √H 密度墙）。",
+        "en": "Combining midpoint linearization, b-adic inverse expansion, single-step contraction, and the master digit-pairing theorem: for any base b ≥ 3 and digit alphabet A with coprime-difference pair (covering all missing-one-digit sets for b ≥ 3 and sub-√H sets like {0,1} in base b ≥ 5), shifted primitive characters mod b^k achieve relative power saving C * (b^k)^{-η}."
+      }
+    },
+    {
+      "id": "L-goldbach-vdp-fixed-digit-sum-cor",
+      "desk": "goldbach",
+      "route_id": "vilenkin-dirichlet-pairing",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-vdp-midpoint-linearization",
+        "L-goldbach-vdp-b-adic-inverse-digit-step",
+        "L-goldbach-vdp-pairing-step-contraction",
+        "L-goldbach-vdp-digit-pairing-master"
+      ],
+      "imports": [],
+      "source": "",
+      "statement": "∀ (b : ℕ) (hb : 2 ≤ b) (ε : ℝ), 0 < ε → ε < ((b - 1 : ℕ) : ℝ) / 2 → ∃ (C η : ℝ), 0 < C ∧ 0 < η ∧ ∀ (k m : ℕ) (hk : 4 ≤ k), ε * (k : ℝ) ≤ (m : ℝ) → (m : ℝ) ≤ (((b - 1 : ℕ) : ℝ) - ε) * (k : ℝ) → ∀ (h0 : ℤ) (a0 : Fin b), Nat.Coprime ((a0.1 : ℤ) + h0).natAbs b → ∀ (χ : DirichletCharacter ℂ (b ^ k)), DirichletCharacter.IsPrimitive χ → let E := (Finset.range (b ^ k)).filter (fun x => x % b = a0.1 ∧ (∑ j ∈ Finset.range k, (x / b ^ j) % b) = m); ‖∑ x ∈ E, starRingEnd ℂ (χ (((x : ℤ) + h0 : ℤ) : ZMod (b ^ k)))‖ ≤ C * ((b ^ k : ℕ) : ℝ) ^ (-η) * (E.card : ℝ)",
+      "plain_statement": {
+        "zh": "推论 2（任意底数 b ≥ 2 绕过 b = 28 门槛）：任意内部固定数字和层 ∑ x_j = m 上的移位本原特征和均有相对幂节省 O(H^{-η})",
+        "en": "Corollary 2 (All Bases b ≥ 2 Fixed Digit-Sum Power Saving): shifted primitive characters mod b^k enjoy power saving O((b^k)^{-η}) on every interior fixed digit-sum layer"
+      },
+      "brief": {
+        "zh": "对任意底数 b ≥ 2 与任意内部数字和层 εk ≤ m ≤ (b - 1 - ε)k，通过指数倾斜概率 P(d) ∝ R^d 使均值等于 m/k，结合圆周积分 ∫_0^1 e(θ(∑ x_j - m)) dθ（逐位配对界对 θ 一致！）以及中心局部密度下界 ≫ k^{-1/2}，证明对任意固定平移 h0 与任意本原特征 χ mod b^k，该层上的归一化特征和满足相对幂节省 C · (b^k)^{-η}（绕过单行 ℓ¹ 的 b ≥ 28 门槛）。",
+        "en": "For every base b ≥ 2 and interior digit sum εk ≤ m ≤ (b-1-ε)k, combine exponential tilting P(d) ∝ R^d, circle integration ∫_0^1 e(θ(∑ x_j - m)) dθ (uniform in the pairing bound), and the k^{-1/2} local density lower bound to obtain relative power saving C * (b^k)^{-η} on every shifted primitive character mod b^k."
+      }
+    }
+  ]
+}
