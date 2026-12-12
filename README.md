@@ -1,12 +1,13 @@
 # 任意底数的 Vilenkin–Dirichlet 跨基相干与逐位配对 / Vilenkin–Dirichlet Cross-Basis Coherence and Digit Pairing
 
-本仓库为模 $b^k$ 的本原 Dirichlet 特征与 Vilenkin–Chrestenson 数字基提供 **Lean 4.36.0 部分形式化和社区证明框架**。源码给出跨基支撑不确定性的证明，以及带显式社区输入的装配定理。逐位配对给出的指数收缩及稀疏数字集合、固定数字和层的幂节省，属于该框架的目标结论。当前版本把所需的十项社区证明表示为 `Prop` 接口。 [装配定理](lean/VilenkinDirichletPairing/Assembly.lean) · [社区输入](lean/VilenkinDirichletPairing/Interfaces.lean)
+本仓库为模 $b^k$ 的本原 Dirichlet 特征与 Vilenkin–Chrestenson 数字基提供 **Lean 4.36.0 部分形式化和社区证明框架**。源码给出跨基支撑不确定性的证明，以及带显式社区输入的装配定理。逐位配对给出的指数收缩及稀疏数字集合、固定数字和层的幂节省，属于该框架的目标结论。当前版本把所需的十项社区证明表示为 `Prop` 接口，并附带简短的自包含纸笔证明手稿。 [手稿 PDF](paper/main.pdf) · [装配定理](lean/VilenkinDirichletPairing/Assembly.lean) · [社区输入](lean/VilenkinDirichletPairing/Interfaces.lean)
 
-This repository provides a **partial Lean 4.36.0 formalization and community proof scaffold** for primitive Dirichlet characters modulo $b^k$ and the Vilenkin–Chrestenson digit basis. It contains a proof of cross-basis support uncertainty and assembly theorems with explicit community inputs. Exponential digit-pairing contraction and power savings for sparse alphabets and fixed digit sums are target conclusions of the scaffold. The ten required community proofs are represented by `Prop` interfaces in this version. [Assembly theorems](lean/VilenkinDirichletPairing/Assembly.lean) · [Community inputs](lean/VilenkinDirichletPairing/Interfaces.lean)
+This repository provides a **partial Lean 4.36.0 formalization and community proof scaffold** for primitive Dirichlet characters modulo $b^k$ and the Vilenkin–Chrestenson digit basis. It contains a proof of cross-basis support uncertainty and assembly theorems with explicit community inputs. Exponential digit-pairing contraction and power savings for sparse alphabets and fixed digit sums are target conclusions of the scaffold. The ten required community proofs are represented by `Prop` interfaces in this version, accompanied by a concise self-contained proof note. [Proof Note PDF](paper/main.pdf) · [Assembly theorems](lean/VilenkinDirichletPairing/Assembly.lean) · [Community inputs](lean/VilenkinDirichletPairing/Interfaces.lean)
 
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-blue)](lean-toolchain)
 [![Mathlib fc4f59e5](https://img.shields.io/badge/Mathlib-fc4f59e5-informational)](lakefile.toml)
 [![10 Goldbach tasks](https://img.shields.io/badge/Goldbach%20Tasks-10%20statements-blue)](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-vdp-digit-pairing-master)
+[![Proof Note PDF](https://img.shields.io/badge/Proof%20Note-paper%2Fmain.pdf-orange)](paper/main.pdf)
 [![License Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-lightgrey)](LICENSE)
 
 ---
@@ -93,6 +94,9 @@ vilenkin-dirichlet-pairing/
 │       ├── Interfaces.lean                    # 10 个社区拆题的精确类型化 Prop 接口 (0 custom axioms)
 │       ├── Assembly.lean                      # 装配定理 (跨基不确定性、分块二分法、一致逐位指数收缩)
 │       └── Examples.lean                      # 5 个可直接复用的 Lean 4 使用例 + Harvest 收割模板
+├── paper/
+│   ├── main.tex                               # 简短自包含纸笔证明手稿（对应十项社区任务）
+│   └── main.pdf                               # 编译生成的 8 页 PDF
 ├── tasks/
 │   └── vdp-tasks.json                         # 10 个已上线 www.goldbach.tech 的拆题 JSON
 ├── scripts/
