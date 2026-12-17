@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   harvest:
-    uses: OurGoldbachProofs/goldbach-harvest/.github/workflows/harvest-reusable.yml@v0.2.1
+    uses: OurGoldbachProofs/goldbach-harvest/.github/workflows/harvest-reusable.yml@v0.2.2
     with:
       config_path: harvest.toml
       dry_run: ${{ inputs.dry_run || false }}
