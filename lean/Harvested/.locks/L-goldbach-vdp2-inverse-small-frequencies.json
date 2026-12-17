@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Conjectures/Goldbach/Vdp2CompositeConductorWaring.lean": "a704ad5a12289dd90976c2d8bbdf46cd643b09b7c96e3b36d0ec76bc47583d9c",
+    "Conjectures/Goldbach/Vdp2InverseSmallFrequencies.lean": "60c92e969e69798a88f27a5de576805b1d52c5e2152061181a429d998f1bcd2b",
+    "Conjectures/Goldbach/Vdp2KloostermanAndWeylCor.lean": "ced706be70d46fa2d2e3e36491403a09940977a03d09db15e5fa31319fc0c568",
+    "Conjectures/Goldbach/VdpBAdicInverseDigitStep.lean": "9da14ef7f644125231c67b529f491aed53a1024d36e4fa9b35bd91b8974d93f9",
+    "Conjectures/Goldbach/VdpDigitPairingMaster.lean": "8cd178e0e2bf79c729eab1a045d6e500e8273af5181b2a6a052d79b2133ae2ff",
+    "Conjectures/Goldbach/VdpMidpointLinearization.lean": "5fb8b570fb3adae49df4136f602b0bac84fdab15691dce4c7d6758e0ccfd5873",
+    "Conjectures/Goldbach/VdpMissingDigitAndSparseCor.lean": "e38897134d045c9f7801f8c80018c12ec23509928e785703eea91c90654b1c43",
+    "Conjectures/Goldbach/VdpPairingStepContraction.lean": "244b3bf5f98c08b26e1603a6c54a5a0254f56ef90371f2f6ebe54612a96d5d62"
+  },
+  "harvested_at": "2026-12-17T18:56:25Z",
+  "module": "Conjectures.Goldbach.Vdp2InverseSmallFrequencies",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "https://github.com/OurGoldbachProofs/vilenkin-dirichlet-pairing/blob/6e4fe98b9aa2cf801892dabc37010104bec0a5da/paper/main.tex#L391-L416",
+  "task_id": "L-goldbach-vdp2-inverse-small-frequencies",
+  "upstream_commit": "163d1453c23ae4ee5e87f508f012cb55940ecdd4"
+}
